@@ -1,0 +1,74 @@
+import streamlit as st
+
+# Configuración de la página
+st.set_page_config(page_title="EcoSalud Vital", page_icon="🌱")
+
+# Estilo personalizado con CSS
+st.markdown("""
+    <style>
+    .main {
+        background-color: #f0faf7;
+    }
+    .stButton>button {
+        width: 100%;
+        border-radius: 20px;
+        background-color: #4CAF50;
+        color: white;
+    }
+    h1 {
+        color: #2E7D32;
+        font-family: 'Quicksand', sans-serif;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+st.title("🌱 EcoSalud Vital: Tu Diagnóstico de Vida")
+st.write("Responde con sinceridad para conocer tu nivel de bienestar actual.")
+
+# Diccionario de preguntas (Muestra de estructura)
+preguntas = [
+    {"p": "1. ¿Consumes al menos 3 porciones de frutas o verduras al día? 🍎", "cat": "Nutrición"},
+    {"p": "2. ¿Evitas bebidas azucaradas (refrescos, jugos) entre semana? 💧", "cat": "Nutrición"},
+    {"p": "3. ¿Realizas tus tres comidas principales en horarios regulares? 🕒", "cat": "Nutrición"},
+    {"p": "4. ¿Haces al menos 30 min de actividad física moderada? 🏃‍♂️", "cat": "Deporte"},
+    {"p": "5. ¿Prefieres caminar o usar escaleras en lugar de transporte? 🚲", "cat": "Deporte"},
+    {"p": "6. ¿Pasas menos de 2 horas seguidas frente a una pantalla? 📺", "cat": "Deporte"},
+    {"p": "7. ¿Duermes entre 7 y 9 horas diarias y despiertas con energía? 😴", "cat": "Salud Mental"},
+    {"p": "8. ¿Logras identificar qué emoción sientes en el momento? 🧠", "cat": "Emociones"},
+    {"p": "9. ¿Tienes técnicas para relajarte cuando te estresas? 🧘", "cat": "Salud Mental"},
+    {"p": "10. ¿Expresas tus sentimientos de manera asertiva? 🗣️", "cat": "Emociones"},
+    {"p": "11. ¿Sientes que tienes un círculo de amigos en quien confiar? 🤝", "cat": "Social"},
+    {"p": "12. ¿Sabes decir 'no' cuando algo te hace sentir incómodo? ✋", "cat": "Social"},
+    {"p": "13. ¿Resuelves conflictos mediante el diálogo? 💬", "cat": "Social"},
+    {"p": "14. ¿Evitas el celular una hora antes de dormir? 📵", "cat": "Tecnología"},
+    {"p": "15. ¿Logras limitar tu tiempo en redes sociales? 📱", "cat": "Tecnología"},
+    {"p": "16. ¿Verificas la veracidad de la información de salud en internet? 🔍", "cat": "Tecnología"},
+    {"p": "17. ¿Bebes suficiente agua simple (aprox. 2 litros)? 🥤", "cat": "Hábitos"},
+    {"p": "18. ¿Realizas actividades recreativas sin pantallas? 🎨", "cat": "Hábitos"},
+    {"p": "19. ¿Mantienes hábitos de higiene constantes? 🧼", "cat": "Hábitos"},
+    {"p": "20. ¿Equilibras bien tus deberes con tu descanso? ⚖️", "cat": "Hábitos"},
+]
+
+puntos = 0
+
+# Generar encuesta
+for i, item in enumerate(preguntas):
+    res = st.radio(item["p"], ["Siempre / Óptimo", "A veces / Regular", "Nunca / Deficiente"], key=i)
+    if res == "Siempre / Óptimo": puntos += 2
+    elif res == "A veces / Regular": puntos += 1
+
+# Botón de resultados
+if st.button("Obtener mi Diagnóstico ✨"):
+    st.divider()
+    st.subheader(f"Tu puntuación total: {puntos} / 40")
+    
+    # Medidor de nivel
+    if puntos <= 15:
+        st.error("🔴 Nivel: Zona de Alerta")
+        st.info("Sugerencia: Empieza con un pequeño cambio hoy, como beber más agua o caminar 10 minutos.")
+    elif puntos <= 30:
+        st.warning("🟡 Nivel: En Equilibrio")
+        st.info("Sugerencia: Vas por buen camino. Identifica en qué categoría tuviste más 'A veces' y enfócate ahí.")
+    else:
+        st.success("🟢 Nivel: Estilo de Vida Vital")
+        st.info("¡Excelente! Mantén esa disciplina y ayuda a otros con tu ejemplo.")
